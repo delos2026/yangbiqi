@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从 4 到 6 万：一粒翅果的重生</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-scene="boot">
+
+<div id="stage">
+  <canvas id="cv" aria-hidden="true"></canvas>
+
+  <header id="topbar">
+    <div class="brand">从 4 到 6 万<span>· 一粒翅果的重生</span></div>
+    <div id="chapter">序章</div>
+    <nav class="tools" aria-label="全局控制">
+      <button type="button" id="btn-skip" title="跳过本幕（S）">跳过 S</button>
+      <button type="button" id="btn-mute" title="静音（M）">静音 M</button>
+      <button type="button" id="btn-replay" title="从头再看（R）">重播 R</button>
+    </nav>
+  </header>
+
+  <!-- 序章 -->
+  <section class="layer" data-layer="boot">
+    <div class="title-card">
+      <p class="eyebrow">AI 与濒危植物 · 互动动画故事</p>
+      <h1>从 4 到 6 万</h1>
+      <p class="sub">一粒翅果的重生 · 漾濞槭拯救计划</p>
+      <p class="desc">2002 年，苍山西坡只找到 4 株野生漾濞槭。<br>这是一个关于它如何被救回来的故事，而这一次，由你参与。</p>
+      <button type="button" id="btn-start" class="primary">开始故事　空格 / 回车</button>
+      <p class="meta">纯软件作品 · 无需联网 · 无需账号 · 键盘全程可操作</p>
+    </div>
+  </section>
+
+  <!-- 第一幕 -->
+  <section class="layer" data-layer="s1">
+    <div class="alert">2002 · 苍山西坡 · 野外仅发现 <b>4</b> 株</div>
+
+    <figure class="photo-card">
+      <img src="assets/yangbiense-1.jpg" alt="漾濞槭真实植株照片" onerror="this.style.display='none'">
+      <figcaption><b>真实的漾濞槭</b><br>叶背有毛，翅果成对着生<br><span>照片 © msyygod / iNaturalist · CC BY-NC</span></figcaption>
+    </figure>
+
+    <div class="prompt">
+      <h2>对着麦克风吹气，让翅果飞越绝境</h2>
+      <button type="button" id="btn-blow" class="primary">点击 / 按空格，也可以送它出发</button>
+      <p class="privacy">吹气越有力，翅果飞得越远、转得越快；点击或按空格则随机起飞</p>
+      <p class="privacy">麦克风仅本地实时分析，不录音、不存储、不上传，离开本幕即关闭</p>
+      <p class="fallback" id="mic-note" hidden></p>
+    </div>
+
+    <aside class="model-panel" id="blow-panel">
+      <h3>AI 声音特征识别 <span class="tag">示例权重 · 教学模拟</span></h3>
+      <div class="feat"><label>低频能量占比</label><i><b id="f0"></b></i><span id="v0">0.00</span></div>
+      <div class="feat"><label>频谱平坦度</label><i><b id="f1"></b></i><span id="v1">0.00</span></div>
+      <div class="feat"><label>时域 RMS</label><i><b id="f2"></b></i><span id="v2">0.00</span></div>
+      <div class="weights">w = [1.6, 2.2, 1.2]　b = −1.9<br>权重常量内置，只做推理、不做在线训练</div>
+      <div class="prob">P(吹气) = <b id="blow-p">0.00</b></div>
+      <p class="panel-note">持续 180 ms 判定，避免说话与环境噪声误触</p>
+    </aside>
+
+    <div id="samara" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" role="img" aria-label="漾濞槭双翅果">
+        <title>漾濞槭翅果：两翅张开成近直角，成熟时黄褐色</title>
+        <g stroke="#8A6A1F" stroke-width="1.2" stroke-linejoin="round">
+          <path d="M58 58 C44 44 26 28 18 14 C14 8 22 5 30 12 C42 22 53 40 58 58 Z" fill="#D9A441" opacity=".92"/>
+          <path d="M62 58 C76 44 94 28 102 14 C106 8 98 5 90 12 C78 22 67 40 62 58 Z" fill="#D9A441" opacity=".92"/>
+        </g>
+        <g stroke="#B08A22" stroke-width="1" opacity=".55">
+          <path d="M56 56 L20 15 M64 56 L100 15" fill="none"/>
+        </g>
+        <ellipse cx="60" cy="64" rx="8" ry="10" fill="#9C6B2F" stroke="#5C3A21" stroke-width="1.5"/>
+        <circle cx="60" cy="61" r="3.2" fill="#C08A45" opacity=".9"/>
+        <path d="M60 74 L60 90" stroke="#5C3A21" stroke-width="1.6" fill="none"/>
+      </svg>
+    </div>
+
+    <p class="caption">翅果两翅成锐角或近直角，靠自旋滑翔传播 · 形态依据《Flora of China》</p>
+  </section>
+
+  <!-- 第二幕 -->
+  <section class="layer" data-layer="s2">
+    <div class="scene-title">AI 科学家的「数字温床」 <span class="tag">艺术化模拟</span></div>
+    <p class="scene-lead">调出催芽条件：真实的关键技术是打破种子休眠</p>
+
+    <div class="controls">
+      <div class="slider-row">
+        <label for="r-chill">低温层积温度 <output id="o-chill">0.0 ℃</output></label>
+        <input type="range" id="r-chill" min="0" max="12" step="0.5" value="0" aria-valuetext="低温层积温度">
+        <p class="hint">目标 3–8 ℃（文献最优 5 ℃）· ← → 调整，Tab 切换</p>
+      </div>
+      <div class="slider-row">
+        <label for="r-warm">变温催芽温度 <output id="o-warm">10.0 ℃</output></label>
+        <input type="range" id="r-warm" min="10" max="28" step="0.5" value="10" aria-valuetext="变温催芽温度">
+        <p class="hint">目标 15–20 ℃（每月 2 次、每次 8 小时）</p>
+      </div>
+      <div class="timebar">
+        <label>层积时长（时间加速）</label>
+        <i><b id="time-fill"></b></i>
+        <span id="time-label">0.0 / 4 个月</span>
+      </div>
+    </div>
+
+    <aside class="model-panel" id="lab-panel">
+      <h3>催芽条件适宜度 <span class="tag">示例权重 · 教学模拟</span></h3>
+      <ul class="checks">
+        <li id="ck-chill">○　5 ℃ 湿珍珠岩层积</li>
+        <li id="ck-warm">○　15–20 ℃ 变温处理</li>
+        <li id="ck-months">○　层积约 4 个月</li>
+      </ul>
+      <div class="gauge">适宜度 <b id="lab-score">0</b> / 100</div>
+      <div class="weights">梯形模糊隶属函数 · 权重 0.35 / 0.40 / 0.25<br>萌发率预测 <b id="lab-germ">0</b> %（教学映射，上限取文献最高 46%）</div>
+      <p class="result" id="lab-result"></p>
+    </aside>
+
+    <p class="caption">参数出处：中科院昆明植物所专利 CN101595831B · 真实突破是人工辅助授粉与打破种子休眠</p>
+  </section>
+
+  <!-- 第三幕 -->
+  <section class="layer" data-layer="s3">
+    <div class="scene-title">数字孪生 · 野外回归 <span class="tag">艺术化模拟</span></div>
+    <p class="scene-lead">移动鼠标 / 方向键控制红外扫描圈，在 12 个候选分布点中找出并种下全部 4 处适宜生境</p>
+
+    <aside class="model-panel" id="site-panel">
+      <h3>栖息地适宜度评分 <span class="tag">示例权重 · 教学模拟</span></h3>
+      <div id="site-feats" class="site-feats"><p class="muted">把扫描圈移到候选点上查看特征</p></div>
+      <div class="gauge">适宜度 <b id="site-score">—</b></div>
+      <div class="site-progress" id="site-progress">已发现 0/4 · 已定植 0/4</div>
+      <div class="weights">海拔 .30 · 阴坡 .20 · 近溪流 .25 · 郁闭度 .15 · 低干扰 .10<br>权重常量内置，只做推理</div>
+    </aside>
+
+    <button type="button" id="btn-return" class="primary return-btn" hidden>检测到适宜生境 · 点击在此种下（Enter）</button>
+
+    <p class="caption" id="s3-caption">12 个候选分布点中随机生成 4 处适宜生境，逐一找出并全部定植后进入第四幕 · 对应 2016 年真实调查的 12 个分布点 / 577 株野生个体 · 地图为程序化线框示意，非真实 GIS 数据</p>
+  </section>
+
+  <!-- 第四幕 -->
+  <section class="layer" data-layer="s4">
+    <div class="counter-wrap">
+      <div class="counter-label">人工繁育与回归累计苗木</div>
+      <div id="counter">4</div>
+      <div id="year">2002</div>
+      <div id="event">苍山西坡 · 野外仅发现 4 株</div>
+    </div>
+    <p class="caption">不是指数奇迹，是二十余年的科学保护</p>
+  </section>
+
+  <!-- 尾声 -->
+  <section class="layer" data-layer="end">
+    <article class="fact-card" id="fact-card">
+      <h2>极小种群野生植物 · 科普总结</h2>
+      <figure class="fact-photo">
+        <img src="assets/yangbiense-2.jpg" alt="漾濞槭真实照片" onerror="this.style.display='none'">
+        <figcaption>真实的漾濞槭 · 照片 © mujinyu / iNaturalist · CC BY-NC（非商业使用，署名保留）</figcaption>
+      </figure>
+      <div id="fact-body"></div>
+      <details>
+        <summary>参考资源与事实出处（仅引用文字事实）</summary>
+        <ol id="ref-list"></ol>
+      </details>
+      <p class="disclaimer">「数字温床 / 数字孪生 / AI 无人机红外遥感」为艺术化模拟；萌发率预测、适宜度评分与模型权重为教学模拟，非科研结论。6 万余株为累计人工繁育苗木，不是野外种群数量。</p>
+      <button type="button" id="btn-again" class="primary">再看一遍　R</button>
+    </article>
+  </section>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 首页介绍遮罩：点击后以用户手势触发语音，规避浏览器自动播放限制 -->
+  <div id="intro-gate" class="intro-gate" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro-card">
+      <p class="eyebrow">AI 与濒危植物 · 互动动画故事</p>
+      <h2 id="intro-title">从 4 到 6 万</h2>
+      <p class="intro-sub">一粒翅果的重生</p>
+      <p class="intro-tip">点击下方按钮，开始语音介绍</p>
+      <button type="button" id="btn-intro" class="primary">开始介绍</button>
+      <p class="intro-note">也可按回车 / 空格　·　按 M 静音</p>
+    </div>
+  </div>
+
+  <footer id="footer-note">示例权重 · 教学模拟　|　场景与音效由代码生成，真实照片来自 iNaturalist（CC BY-NC，见 README）</footer>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
